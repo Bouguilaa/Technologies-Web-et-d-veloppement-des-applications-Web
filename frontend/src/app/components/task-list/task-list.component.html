@@ -1,0 +1,102 @@
+<div class="app-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <!-- DB Status -->
+    <div class="db-status-card" [ngClass]="dbStatus">
+      <div class="db-dot"></div>
+      <div class="db-info">
+        <div class="db-label">MongoDB</div>
+        <div class="db-value">
+          {{ dbStatus === 'connected' ? '● Connecté — ' + dbName : dbStatus === 'disconnected' ? '✕ Déconnecté' : '⟳ Vérification...' }}
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Filtres</div>
+      <button class="filter-btn" [class.active]="filterMode==='all'"    (click)="filterMode='all'">    <span>Toutes</span>    <span class="fcount">{{count('all')}}</span></button>
+      <button class="filter-btn" [class.active]="filterMode==='todo'"   (click)="filterMode='todo'">   <span>À faire</span>   <span class="fcount">{{count('todo')}}</span></button>
+      <button class="filter-btn" [class.active]="filterMode==='done'"   (click)="filterMode='done'">   <span>Terminées</span> <span class="fcount">{{count('done')}}</span></button>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Priorité</div>
+      <button class="filter-btn" [class.active]="filterMode==='high'"   (click)="filterMode='high'">   <span>🔴 Haute</span>   <span class="fcount">{{count('high')}}</span></button>
+      <button class="filter-btn" [class.active]="filterMode==='medium'" (click)="filterMode='medium'"> <span>🟡 Moyenne</span> <span class="fcount">{{count('medium')}}</span></button>
+      <button class="filter-btn" [class.active]="filterMode==='low'"    (click)="filterMode='low'">    <span>🟢 Basse</span>   <span class="fcount">{{count('low')}}</span></button>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Statistiques</div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-val accent">{{totalCount}}</div><div class="stat-lbl">Total</div></div>
+        <div class="stat-card"><div class="stat-val green">{{doneCount}}</div><div class="stat-lbl">Terminées</div></div>
+        <div class="stat-card"><div class="stat-val amber">{{todoCount}}</div><div class="stat-lbl">En attente</div></div>
+        <div class="stat-card"><div class="stat-val muted">{{progress}}%</div><div class="stat-lbl">Avancement</div></div>
+      </div>
+    </div>
+
+    <button class="btn-refresh" (click)="load()">⟳ Recharger depuis MongoDB</button>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="main-header">
+      <div class="search-bar">
+        <span>🔍</span>
+        <input type="text" [(ngModel)]="searchQuery" placeholder="Rechercher dans MongoDB..." name="search"/>
+      </div>
+    </div>
+
+    <div *ngIf="error" class="error-banner">{{error}}</div>
+
+    <div *ngIf="loading" class="loading-state">
+      <div class="spinner"></div>
+      Chargement depuis MongoDB...
+    </div>
+
+    <div class="task-list" *ngIf="!loading">
+      <div class="empty-state" *ngIf="filtered.length === 0 && !error">
+        <div>📭</div>
+        <p>Aucune tâche trouvée.<br/>Créez votre première tâche !</p>
+      </div>
+      <app-task-card
+        *ngFor="let task of filtered; trackBy: trackById"
+        [task]="task"
+        (toggle)="onToggle($event)"
+        (edit)="onEdit($event)"
+        (delete)="onDelete($event)">
+      </app-task-card>
+    </div>
+  </main>
+
+  <!-- FORM PANEL -->
+  <app-task-form
+    [editTask]="editTask"
+    (taskSubmit)="editTask ? onUpdateTask($event) : onCreateTask($event)"
+    (cancelEdit)="onCancelEdit()">
+  </app-task-form>
+
+</div>
+
+<!-- DELETE MODAL -->
+<div class="modal-overlay" *ngIf="pendingDeleteId">
+  <div class="modal">
+    <div class="modal-title">Supprimer la tâche ?</div>
+    <div class="modal-body">
+      Voulez-vous supprimer <strong>«&nbsp;{{pendingDeleteTitle}}&nbsp;»</strong> ?<br/>
+      Cette opération est <strong>irréversible</strong> dans MongoDB.
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel-modal" (click)="cancelDelete()">Annuler</button>
+      <button class="btn-danger" (click)="confirmDelete()">Supprimer</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" [class.show]="toastMsg">
+  {{toastIcon}} {{toastMsg}}
+</div>

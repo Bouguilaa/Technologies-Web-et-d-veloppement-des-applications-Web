@@ -1,0 +1,126 @@
+<div class="app-shell">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="logo">
+      <div class="logo-icon">⌨</div>
+      Task Dev-Web
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-tab" [class.active]="view==='tasks'" (click)="view='tasks'">//&nbsp;tasks</button>
+      <!-- <button class="nav-tab" [class.active]="view==='arch'"  (click)="view='arch'">//&nbsp;architecture</button> -->
+    </div>
+    <div class="api-badge">
+      <div class="api-dot"></div>
+      Angular · Express · MongoDB
+    </div>
+  </header>
+
+  <!-- TASKS VIEW -->
+  <app-task-list *ngIf="view==='tasks'"></app-task-list>
+
+  <!-- ARCHITECTURE VIEW -->
+  <div class="arch-view" *ngIf="view==='arch'">
+    <h1>Architecture · Task Dev-Web</h1>
+    <p class="arch-desc">
+      Application full-stack : <strong>Angular 17</strong> (front-end) communique avec
+      <strong>Node.js + Express</strong> (back-end) via une API REST JSON.
+      Les données sont persistées dans <strong>MongoDB</strong> via Mongoose.
+    </p>
+
+    <div class="arch-diagram">
+      <div class="arch-box accent-border">
+        <div class="arch-icon">🅰</div>
+        <div class="arch-name">Angular 17</div>
+        <div class="arch-tech">Front-end · TypeScript · Port 4200</div>
+        <div class="arch-detail">
+          TaskListComponent<br>
+          TaskCardComponent<br>
+          TaskFormComponent<br>
+          TaskService · HttpClient
+        </div>
+      </div>
+      <div class="arch-arrow">
+        <div>→ HTTP/JSON →</div>
+        <div>← Réponse JSON ←</div>
+      </div>
+      <div class="arch-box green-border">
+        <div class="arch-icon">⬡</div>
+        <div class="arch-name">Node.js + Express</div>
+        <div class="arch-tech">Back-end · JavaScript · Port 3000</div>
+        <div class="arch-detail">
+          server.js<br>
+          routes/tasks.js<br>
+          models/task.model.js<br>
+          CORS · JSON middleware
+        </div>
+      </div>
+      <div class="arch-arrow">
+        <div>→ Mongoose →</div>
+        <div>← Documents ←</div>
+      </div>
+      <div class="arch-box mongo-border">
+        <div class="arch-icon">🍃</div>
+        <div class="arch-name">MongoDB</div>
+        <div class="arch-tech">Base de données · Port 27017</div>
+        <div class="arch-detail">
+          mongodb://localhost:27017<br>
+          Database : taskdevweb<br>
+          Collection : tasks<br>
+          ObjectId · timestamps
+        </div>
+      </div>
+    </div>
+
+    <h2>Endpoints API REST</h2>
+    <div class="endpoint-list">
+      <div class="endpoint-row"><span class="ep-method get">GET</span>      <span class="ep-path">/api/tasks</span>                 <span class="ep-desc">Task.find() — toutes les tâches</span></div>
+      <div class="endpoint-row"><span class="ep-method get">GET</span>      <span class="ep-path">/api/tasks/:id</span>              <span class="ep-desc">Task.findById(id)</span></div>
+      <div class="endpoint-row"><span class="ep-method get">GET</span>      <span class="ep-path">/api/tasks/stats/summary</span>    <span class="ep-desc">Task.countDocuments()</span></div>
+      <div class="endpoint-row"><span class="ep-method post">POST</span>    <span class="ep-path">/api/tasks</span>                 <span class="ep-desc">new Task(body).save()</span></div>
+      <div class="endpoint-row"><span class="ep-method put">PUT</span>      <span class="ep-path">/api/tasks/:id</span>              <span class="ep-desc">Task.findByIdAndUpdate(id)</span></div>
+      <div class="endpoint-row"><span class="ep-method patch">PATCH</span>  <span class="ep-path">/api/tasks/:id/toggle</span>       <span class="ep-desc">task.done = !done; task.save()</span></div>
+      <div class="endpoint-row"><span class="ep-method del">DELETE</span>   <span class="ep-path">/api/tasks/:id</span>              <span class="ep-desc">Task.findByIdAndDelete(id)</span></div>
+      <div class="endpoint-row"><span class="ep-method get">GET</span>      <span class="ep-path">/api/health</span>                 <span class="ep-desc">Statut serveur + MongoDB</span></div>
+    </div>
+
+    <h2>Schéma Mongoose (Task)</h2>
+    <pre class="code-block"><code><span style="color:#7c3aed">// backend/models/task.model.js</span>
+<span style="color:#5b8eff">const</span> taskSchema = <span style="color:#5b8eff">new</span> mongoose.Schema(&#123;
+  title:       &#123; type: String, required: <span style="color:#22c55e">true</span>, trim: <span style="color:#22c55e">true</span> &#125;,
+  description: &#123; type: String, default: <span style="color:#f59e0b">''</span> &#125;,
+  category:    &#123; type: String, default: <span style="color:#f59e0b">''</span> &#125;,
+  priority:    &#123; type: String, enum: [<span style="color:#f59e0b">'high','medium','low'</span>], default: <span style="color:#f59e0b">'medium'</span> &#125;,
+  due:         &#123; type: Date,   default: null &#125;,
+  done:        &#123; type: Boolean, default: false &#125;,
+&#125;, &#123; timestamps: <span style="color:#22c55e">true</span> &#125;);   <span style="color:#7c3aed">// ← createdAt + updatedAt automatiques</span></code></pre>
+
+    <h2>Structure du projet</h2>
+    <pre class="code-block">task-dev-web/
+├── backend/
+│   ├── config/
+│   │   └── db.js               ← Connexion MongoDB (mongoose.connect)
+│   ├── models/
+│   │   └── task.model.js       ← Schéma Mongoose Task
+│   ├── routes/
+│   │   └── tasks.js            ← Routes CRUD (7 endpoints)
+│   ├── server.js               ← Express + CORS + middleware
+│   └── package.json            ← dependencies: express, cors, mongoose
+│
+├── frontend/
+│   └── src/app/
+│       ├── components/
+│       │   ├── task-list/      ← Composant principal + statut MongoDB
+│       │   ├── task-card/      ← Carte de tâche
+│       │   └── task-form/      ← Formulaire ajout/modification
+│       ├── services/
+│       │   └── task.service.ts ← HttpClient → API REST
+│       ├── models/
+│       │   └── task.model.ts   ← Interfaces TypeScript
+│       └── environments/
+│           └── environment.ts  ← apiUrl: http://localhost:3000/api
+│
+└── README.md</pre>
+  </div>
+
+</div>

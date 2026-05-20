@@ -1,0 +1,50 @@
+<div class="form-panel">
+  <div class="form-header">
+    <span class="form-title">{{ isEditing ? '✎ Modifier la tâche' : '+ Nouvelle tâche' }}</span>
+    <span class="form-badge" [class.edit]="isEditing">
+      {{ isEditing ? 'PUT /api/tasks/:id' : 'POST /api/tasks' }}
+    </span>
+  </div>
+
+  <div class="form-body">
+    <div *ngIf="error" class="form-error">⚠ {{ error }}</div>
+
+    <div class="field">
+      <label>Titre *</label>
+      <input [(ngModel)]="title" type="text" placeholder="Titre de la tâche..." name="title" />
+    </div>
+
+    <div class="field">
+      <label>Description</label>
+      <textarea [(ngModel)]="description" placeholder="Détails, notes..." name="description" rows="3"></textarea>
+    </div>
+
+    <div class="field">
+      <label>Catégorie</label>
+      <input [(ngModel)]="category" type="text" placeholder="ex: Frontend, API, Tests..." name="category" />
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label>Priorité</label>
+        <select [(ngModel)]="priority" name="priority">
+          <option value="high">🔴 Haute</option>
+          <option value="medium">🟡 Moyenne</option>
+          <option value="low">🟢 Basse</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Échéance</label>
+        <input [(ngModel)]="due" type="date" name="due" />
+      </div>
+    </div>
+
+    <button class="btn-submit" [class.edit]="isEditing" (click)="submit()">
+      {{ isEditing ? '✎ Enregistrer' : '+ Ajouter la tâche' }}
+    </button>
+
+    <button *ngIf="isEditing" class="btn-cancel" (click)="cancel()">
+      Annuler la modification
+    </button>
+  </div>
+</div>

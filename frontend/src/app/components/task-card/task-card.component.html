@@ -1,0 +1,24 @@
+<div class="task-card" [class.done]="task.done">
+  <div class="card-body">
+    <div class="task-top">
+      <div class="task-checkbox" [class.checked]="task.done" (click)="onToggle()"></div>
+      <div class="task-title">{{ task.title }}</div>
+      <span class="priority-badge" [ngClass]="priorityClass">{{ priorityLabel }}</span>
+    </div>
+
+    <div *ngIf="task.description" class="task-desc">{{ task.description }}</div>
+
+    <div class="task-meta">
+      <span *ngIf="task.category" class="category-tag">{{ task.category }}</span>
+      <span *ngIf="task.due" class="meta-item" [class.late]="isLate">
+        📅 {{ dueFormatted }}
+      </span>
+      <span class="meta-item">🕐 {{ timeAgo }}</span>
+    </div>
+  </div>
+
+  <div class="task-actions">
+    <button class="icon-btn" (click)="onEdit()" title="Modifier">✎</button>
+    <button class="icon-btn del" (click)="onDelete()" title="Supprimer">🗑</button>
+  </div>
+</div>

@@ -1,0 +1,205 @@
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+/* ── TOP BAR ── */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  height: 58px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  flex-shrink: 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.logo-icon {
+  width: 30px; height: 30px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.nav-tabs {
+  display: flex;
+  gap: 2px;
+  background: var(--bg);
+  border-radius: var(--radius);
+  padding: 3px;
+}
+
+.nav-tab {
+  padding: 5px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  color: var(--muted);
+  border: 1px solid transparent;
+  background: none;
+  font-family: var(--mono);
+  transition: all 0.18s;
+}
+.nav-tab.active { background: var(--surface2); color: var(--text); border-color: var(--border2); }
+.nav-tab:hover:not(.active) { color: var(--text); }
+
+.api-badge {
+  font-size: 11px;
+  padding: 4px 10px;
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.api-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ── ARCH VIEW ── */
+.arch-view {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 900px;
+  overflow-y: auto;
+}
+
+.arch-view h1 {
+  font-family: var(--sans);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.arch-view h2 {
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+}
+
+.arch-desc {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.arch-diagram {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.arch-box {
+  background: var(--bg);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  min-width: 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.arch-box.accent-border { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+.arch-box.green-border  { border-color: color-mix(in srgb, var(--green) 40%, transparent); }
+.arch-box.amber-border  { border-color: color-mix(in srgb, var(--amber) 40%, transparent); }
+
+.arch-icon { font-size: 20px; }
+.arch-name { font-family: var(--sans); font-weight: 600; font-size: 14px; }
+.arch-tech { font-size: 11px; color: var(--muted); }
+.arch-detail { font-size: 11px; color: var(--dim); line-height: 1.7; margin-top: 4px; }
+
+.arch-arrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--accent);
+}
+
+.endpoint-list { display: flex; flex-direction: column; gap: 8px; }
+
+.endpoint-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 13px;
+}
+
+.ep-method {
+  font-weight: 700;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  width: 60px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.ep-method.get   { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); }
+.ep-method.post  { background: color-mix(in srgb, var(--green) 18%, transparent); color: var(--green); }
+.ep-method.put   { background: color-mix(in srgb, var(--amber) 18%, transparent); color: var(--amber); }
+.ep-method.patch { background: color-mix(in srgb, var(--amber) 18%, transparent); color: var(--amber); }
+.ep-method.del   { background: color-mix(in srgb, var(--red) 18%, transparent); color: var(--red); }
+
+.ep-path { font-family: var(--mono); flex: 1; font-size: 13px; }
+.ep-desc { font-size: 11px; color: var(--muted); }
+
+.code-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.8;
+  overflow-x: auto;
+  font-family: var(--mono);
+}
+
+.arch-box.mongo-border { border-color: color-mix(in srgb, #22c55e 40%, transparent); }
